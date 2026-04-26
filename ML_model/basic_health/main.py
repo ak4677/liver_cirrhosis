@@ -46,18 +46,20 @@ from sklearn.impute import SimpleImputer
 from fastapi import FastAPI, HTTPException, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-
+import uvicorn
 warnings.filterwarnings("ignore")
 
 import subprocess, sys, os
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-subprocess.run(
-    [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
-    check=True
-)
-
+try:
+    subprocess.run(
+        [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
+        check=True
+    )
+except Exception as e:
+    print("Model download failed:", e)
 # ─── App ─────────────────────────────────────────────────────────────────────
 app = FastAPI(title="Basic Health MoE Assessor", version="2.0")
 app.add_middleware(
@@ -848,3 +850,6 @@ def health():
         "xray_classes":  XRAY_CLASSES,
         "device":        str(DEVICE),
     }
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8004)))

@@ -41,13 +41,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
 import subprocess, sys, os
-
+import uvicorn
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-subprocess.run(
-    [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
-    check=True
-)
+try:
+    subprocess.run(
+        [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
+        check=True
+    )
+except Exception as e:
+    print("Model download failed:", e)
 
 warnings.filterwarnings("ignore")
 
@@ -491,3 +494,6 @@ def health():
         "threshold":     round(THRESHOLD, 4),
         "tabnet_loaded": primary_model is not None,
     }
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8002)))

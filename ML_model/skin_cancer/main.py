@@ -36,17 +36,20 @@ from PIL import Image
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-
+import uvicorn
 warnings.filterwarnings("ignore")
 
 import subprocess, sys, os
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-subprocess.run(
-    [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
-    check=True
-)
+try:
+    subprocess.run(
+        [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
+        check=True
+    )
+except Exception as e:
+    print("Model download failed:", e)
 
 # ─── App ─────────────────────────────────────────────────────────────────────
 app = FastAPI(title="Skin Cancer Classifier", version="1.0")
@@ -369,3 +372,6 @@ def health():
         "device":  str(DEVICE),
         "classes": CLASS_NAMES,
     }
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8001)))
