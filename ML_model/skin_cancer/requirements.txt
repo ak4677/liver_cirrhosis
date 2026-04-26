@@ -1,0 +1,17 @@
+# skin_cancer/requirements.txt
+# Matches exact packages from skinml.py
+
+fastapi
+uvicorn[standard]
+python-multipart          # required for UploadFile in FastAPI
+
+# Model
+torch
+torchvision
+
+# Image processing
+Pillow
+opencv-python-headless    # cv2 for GradCAM overlay — headless = no GUI dependency
+
+# Utils
+numpy

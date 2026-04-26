@@ -1,0 +1,28 @@
+# liver_cirrhosis/requirements.txt
+# Matches the exact packages used in liver_final.py
+
+fastapi
+uvicorn[standard]
+pydantic
+
+# ML pipeline
+pytorch-tabnet
+torch
+xgboost
+lightgbm
+catboost
+
+# Preprocessing / stats
+scikit-learn
+imbalanced-learn
+shap
+
+# Data
+numpy
+pandas
+
+# Charts
+matplotlib
+
+# Serialization
+joblib

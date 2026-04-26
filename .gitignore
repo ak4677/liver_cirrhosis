@@ -1,0 +1,115 @@
+# ─── Environment Variables — NEVER COMMIT ────────────────────────────────────
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+backend/.env
+frontend/.env
+ML_model/**/.env
+socket-server/.env
+
+# ─── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+*.egg
+dist/
+build/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ─── ML Model Artifacts (large binary files — store on Google Drive) ─────────
+ML_model/skin_cancer/best_skin_cancer_model.pth
+ML_model/skin_cancer/last_skin_cancer_model.pth
+ML_model/skin_cancer/training_curves.png
+ML_model/skin_cancer/confusion_matrices.png
+ML_model/liver_cirrhosis/liver_outputs/
+ML_model/liver_cirrhosis/ensemble_backup.pkl
+ML_model/liver_cirrhosis/calibrator.pkl
+ML_model/liver_cirrhosis/ensemble_backup.pkl
+ML_model/liver_cirrhosis/feature_config.json
+ML_model/liver_cirrhosis/knn_imputer.pkl
+ML_model/liver_cirrhosis/liver_tabnet_state.pth
+ML_model/liver_cirrhosis/liver_tabnet.pth
+ML_model/liver_cirrhosis/shap_explainer.pkl
+ML_model/liver_cirrhosis/threshold.json
+ML_model/liver_cirrhosis/*.pkl
+ML_model/liver_cirrhosis/*.png
+ML_model/cvd/trained_model/
+ML_model/cvd/cvd_pipeline.pkl
+ML_model/cvd/*.pkl
+ML_model/cvd/*.pth
+ML_model/cvd/trained_model
+ML_model/cvd/trained_model/nhanes_cvd_xgboost_v1.pth
+ML_model/basic_health/trained_models/
+ML_model/basic_health/basic_health_pipeline.pkl
+ML_model/basic_health/basic_health_synthetic.csv
+ML_model/basic_health/health_moe_full.pth
+ML_model/basic_health/*.pkl
+ML_model/basic_health/*.h5
+ML_model/basic_health/*.pth
+
+ML_model/**/*.pth
+ML_model/**/*.pkl
+ML_model/**/*.h5
+ML_model/**/trained_models/
+ML_model/**/trained_model/
+ML_model/**/liver_outputs/
+ML_model/**/saved_models/
+# Keep requirements.txt and source files — ignore only binary outputs
+!ML_model/**/requirements.txt
+!ML_model/**/main.py
+!ML_model/**/train.py
+!ML_model/**/model.py
+!ML_model/**/download_model.py
+
+# ─── Patient Medical Data (PHI — Protected Health Information) ────────────────
+backend/uploads/
+backend/uploads/skin/
+backend/uploads/gradcam/
+
+# ─── Frontend Build Output ────────────────────────────────────────────────────
+frontend/dist/
+frontend/.vite/
+frontend/build/
+healthcare_frontend/
+healthcare_backend/
+# ─── Logs (may contain PHI) ───────────────────────────────────────────────────
+*.log
+logs/
+backend/logs/
+
+# ─── OS Files ─────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.env
+
