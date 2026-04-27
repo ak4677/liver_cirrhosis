@@ -11,7 +11,8 @@ import uvicorn
 
 import subprocess, sys, os
 
-MODEL_PATH = "trained_model/nhanes_cvd_xgboost_v1.pth"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+MODEL_PATH = os.path.join(BASE_DIR, "trained_model", "nhanes_cvd_xgboost_v1.pth")
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 if not os.path.exists(MODEL_PATH):
