@@ -51,15 +51,21 @@ warnings.filterwarnings("ignore")
 
 import subprocess, sys, os
 
+CHECKPOINT_PATH = Path('trained_models/health_moe_full.pth')
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-try:
-    subprocess.run(
-        [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
-        check=True
-    )
-except Exception as e:
-    print("Model download failed:", e)
+if not os.path.exists(CHECKPOINT_PATH):
+    try:
+        print("Downloading model...")
+        subprocess.run(
+            [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
+            check=True
+        )
+    except Exception as e:
+        print("Model download failed:", e)
+else:
+    print("Model already exists. Skipping download.")
+
 # ─── App ─────────────────────────────────────────────────────────────────────
 app = FastAPI(title="Basic Health MoE Assessor", version="2.0")
 app.add_middleware(
@@ -70,7 +76,6 @@ app.add_middleware(
 )
 
 # ─── Config ──────────────────────────────────────────────────────────────────
-CHECKPOINT_PATH = Path('trained_models/health_moe_full.pth')
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"[INFO] Device: {DEVICE}")
 

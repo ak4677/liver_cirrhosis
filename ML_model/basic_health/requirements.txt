@@ -1,28 +1,11 @@
-# basic_health/requirements.txt
-# Matches exact packages from basic_health_final.py
-
 fastapi
-uvicorn[standard]
-pydantic
-python-multipart          # required for UploadFile in FastAPI
-
-# ML
-torch
-torchvision
-scikit-learn
-xgboost
-lightgbm
-imbalanced-learn
-shap
-
-# Data
+uvicorn
 numpy
 pandas
-openpyxl                  # for pd.read_excel (cbc information.xlsx)
-Pillow                    # for Image.open (x-ray)
-
-# Charts
-matplotlib
-
-# Serialization
+scikit-learn
 joblib
+matplotlib
+torch
+torchvision
+pillow
+gdown

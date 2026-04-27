@@ -42,15 +42,20 @@ from pydantic import BaseModel, Field
 from typing import Optional
 import subprocess, sys, os
 import uvicorn
-ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-try:
-    subprocess.run(
-        [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
-        check=True
-    )
-except Exception as e:
-    print("Model download failed:", e)
+OUTPUT_DIR = Path("liver_outputs") 
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if not os.path.exists(OUTPUT_DIR):
+    try:
+        print("Downloading model...")
+        subprocess.run(
+            [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
+            check=True
+        )
+    except Exception as e:
+        print("Model download failed:", e)
+else:
+    print("Model already exists. Skipping download.")
 
 warnings.filterwarnings("ignore")
 
@@ -64,7 +69,7 @@ app.add_middleware(
 )
 
 # ─── Paths ───────────────────────────────────────────────────────────────────
-OUTPUT_DIR = Path("liver_outputs")   # folder where liver_final.py saved all artifacts
+  # folder where liver_final.py saved all artifacts
 
 # ─── Load all artifacts once at startup ──────────────────────────────────────
 print("[INFO] Loading liver cirrhosis pipeline artifacts...")

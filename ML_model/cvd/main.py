@@ -11,15 +11,20 @@ import uvicorn
 
 import subprocess, sys, os
 
+MODEL_PATH = "trained_model/nhanes_cvd_xgboost_v1.pth"
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-try:
-    subprocess.run(
-        [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
-        check=True
-    )
-except Exception as e:
-    print("Model download failed:", e)
+if not os.path.exists(MODEL_PATH):
+    try:
+        print("Downloading model...")
+        subprocess.run(
+            [sys.executable, os.path.join(ROOT_DIR, "download_model.py")],
+            check=True
+        )
+    except Exception as e:
+        print("Model download failed:", e)
+else:
+    print("Model already exists. Skipping download.")
 # -----------------------------
 # Utility: Load torch checkpoint
 # -----------------------------
@@ -144,7 +149,6 @@ class Predictor:
 # -----------------------------
 app = FastAPI()
 
-MODEL_PATH = "nhanes_cvd_xgboost_v1.pth"
 predictor = Predictor(MODEL_PATH)
 
 
