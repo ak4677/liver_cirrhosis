@@ -149,8 +149,13 @@ class Predictor:
 # -----------------------------
 app = FastAPI()
 
-predictor = Predictor(MODEL_PATH)
+predictor = None
 
+def get_predictor():
+    global predictor
+    if predictor is None:
+        predictor = Predictor(MODEL_PATH)
+    return predictor
 
 class InputData(BaseModel):
     data: Dict[str, Any]
@@ -163,7 +168,8 @@ def root():
 
 @app.post("/predict")
 def predict(data: InputData):
-    result = predictor.predict(data.data)
+    model = get_predictor()
+    result = model.predict(data.data)
     return {"result": result}
 
 
